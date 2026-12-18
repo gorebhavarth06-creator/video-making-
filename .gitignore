@@ -1,0 +1,7 @@
+node_modules/
+stickman_engine/out/final.mp4
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,16 @@
+{
+  "name": "stickman_engine",
+  "version": "1.0.0",
+  "description": "Deterministic code-only 3D stickman story-short animation engine",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "serve": "node tools/server.mjs",
+    "render": "node tools/render.mjs",
+    "verify": "node tests/verify_all.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^23.11.1",
+    "three": "^0.170.0"
+  }
+}

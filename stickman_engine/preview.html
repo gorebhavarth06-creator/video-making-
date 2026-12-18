@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stickman Engine Preview</title>
+  <link rel="icon" href="data:," />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/node_modules/three/build/three.module.js",
+      "three/examples/jsm/": "/node_modules/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    @font-face {
+      font-family: "Poppins";
+      font-weight: 800;
+      font-style: normal;
+      font-display: block;
+      src: url("/fonts/Poppins-Bold.ttf") format("truetype");
+    }
+
+    :root {
+      color-scheme: dark;
+      --bg: #0e1014;
+      --panel: #171b22;
+      --border: #2a313d;
+      --text: #eef1f6;
+      --muted: #8c96a6;
+      --accent: #ffd84a;
+      --accent2: #2fb5a6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Bahnschrift", "Segoe UI", "Arial", sans-serif;
+      overflow: hidden;
+    }
+
+    body.export-mode {
+      background: #000000;
+      overflow: hidden;
+    }
+
+    body.export-mode #app {
+      display: block;
+      padding: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    body.export-mode #controls,
+    body.export-mode #hud,
+    body.export-mode #statusBar {
+      display: none !important;
+    }
+
+    body.export-mode #stageWrap {
+      width: 1080px;
+      height: 1920px;
+      max-width: none;
+      max-height: none;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    body.export-mode #renderCanvas {
+      width: 1080px;
+      height: 1920px;
+    }
+
+    #app {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      padding: 14px;
+      gap: 12px;
+    }
+
+    #stageWrap {
+      position: relative;
+      height: calc(100vh - 128px);
+      aspect-ratio: 9 / 16;
+      max-width: calc(100vw - 28px);
+      background: #050608;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    #renderCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    #hud {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      padding: 10px 12px;
+      background: rgba(12, 15, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.45;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+
+    #hud.hidden {
+      display: none;
+    }
+
+    .hud-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hud-label {
+      color: var(--muted);
+    }
+
+    .hud-val {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    #statusBar {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      padding: 6px 10px;
+      background: rgba(12, 15, 20, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--accent);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    #statusBar.hidden {
+      display: none;
+    }
+
+    #controls {
+      width: min(720px, calc(100vw - 28px));
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #scrubber {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button {
+      background: #232a36;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2e3747;
+    }
+
+    button.primary {
+      background: var(--accent2);
+      color: #071312;
+      border-color: transparent;
+    }
+
+    button.primary:hover {
+      filter: brightness(1.08);
+    }
+
+    #timeReadout {
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="stageWrap">
+      <canvas id="renderCanvas" width="1080" height="1920"></canvas>
+      <div id="hud">
+        <div class="hud-row">
+          <span><span class="hud-label">Shot:</span> <span id="hudShot" class="hud-val">-</span></span>
+          <span><span class="hud-label">Beat:</span> <span id="hudBeat" class="hud-val">-</span></span>
+          <span><span class="hud-label">Set:</span> <span id="hudSet" class="hud-val">-</span></span>
+        </div>
+        <div class="hud-row">
+          <span><span class="hud-label">Preset:</span> <span id="hudPreset" class="hud-val">-</span></span>
+          <span><span class="hud-label">Cam:</span> <span id="hudCam" class="hud-val">-</span></span>
+        </div>
+        <div class="hud-row">
+          <span><span class="hud-label">Transition:</span> <span id="hudTrans" class="hud-val">-</span></span>
+          <span><span class="hud-label">Word:</span> <span id="hudWord" class="hud-val">-</span></span>
+        </div>
+      </div>
+      <div id="statusBar" class="hidden"></div>
+    </div>
+
+    <div id="controls">
+      <div class="scrubber-row">
+        <input id="scrubber" type="range" min="0" max="0" value="0" step="1" />
+        <span id="timeReadout">f0000 / 00:00.00</span>
+      </div>
+      <div class="btn-row">
+        <div class="btn-group">
+          <button id="btnPlay" class="primary" type="button">Play</button>
+          <button id="btnPrev" type="button">Step -1</button>
+          <button id="btnNext" type="button">Step +1</button>
+          <button id="btnReset" type="button">Start</button>
+        </div>
+        <div class="btn-group">
+          <button id="btnHud" type="button">Toggle HUD</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { StickmanRenderer } from './engine/renderer.js';
+    import { AudioSyncController } from './engine/audio.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const isExport = params.get('mode') === 'export';
+    const defaultFilm = params.get('film') || 'films/sample/film.json';
+
+    if (isExport) {
+      document.body.classList.add('export-mode');
+    }
+
+    const canvas = document.getElementById('renderCanvas');
+    const scrubber = document.getElementById('scrubber');
+    const btnPlay = document.getElementById('btnPlay');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const btnReset = document.getElementById('btnReset');
+    const btnHud = document.getElementById('btnHud');
+    const timeReadout = document.getElementById('timeReadout');
+    const hud = document.getElementById('hud');
+    const statusBar = document.getElementById('statusBar');
+
+    const hudShot = document.getElementById('hudShot');
+    const hudBeat = document.getElementById('hudBeat');
+    const hudSet = document.getElementById('hudSet');
+    const hudPreset = document.getElementById('hudPreset');
+    const hudCam = document.getElementById('hudCam');
+    const hudTrans = document.getElementById('hudTrans');
+    const hudWord = document.getElementById('hudWord');
+
+    const stickmanRenderer = new StickmanRenderer(canvas);
+    const audio = new AudioSyncController();
+
+    let filmMeta = { totalFrames: 0, durationSec: 0, fps: 30, width: 1080, height: 1920 };
+    let currentFrame = 0;
+    let playing = false;
+    let rafId = 0;
+    let lastRafTs = null;
+    let fallbackAccumMs = 0;
+    let hasAudioTrack = false;
+
+    function setStatus(msg) {
+      if (!msg) {
+        statusBar.classList.add('hidden');
+        statusBar.textContent = '';
+      } else {
+        statusBar.classList.remove('hidden');
+        statusBar.textContent = msg;
+      }
+    }
+
+    function formatTimecode(frameIndex, fps) {
+      const f = Math.max(0, Math.round(frameIndex));
+      const sec = f / (fps || 30);
+      const mins = Math.floor(sec / 60);
+      const rem = sec - mins * 60;
+      const mStr = String(mins).padStart(2, '0');
+      const sStr = rem.toFixed(2).padStart(5, '0');
+      const fStr = String(f).padStart(4, '0');
+      return `f${fStr} / ${mStr}:${sStr}`;
+    }
+
+    function updateHud(frameIndex) {
+      const tl = stickmanRenderer.timeline;
+      if (!tl) return;
+      const st = tl.getFrameState(frameIndex);
+      const s = st.shot;
+      hudShot.textContent = s ? `${s.id} (f${st.localFrame})` : '-';
+      hudBeat.textContent = s?.beat != null ? String(s.beat) : '-';
+      hudSet.textContent = s?.set || '-';
+      hudPreset.textContent = s?.lighting || '-';
+      hudCam.textContent = s?.camera
+        ? `${s.camera.move || 'pushIn'} @ ${s.camera.lens || 45}mm`
+        : '-';
+      hudTrans.textContent = st.transitionState
+        ? `${st.transitionState.type}${st.transitionState.active ? ' (active)' : ''}`
+        : 'cut';
+      hudWord.textContent = st.wordState?.word?.w || '-';
+      timeReadout.textContent = formatTimecode(frameIndex, filmMeta.fps);
+    }
+
+    function renderInteractiveFrame(frameIndex) {
+      if (!stickmanRenderer.timeline || filmMeta.totalFrames <= 0) return;
+      const clamped = Math.max(0, Math.min(filmMeta.totalFrames - 1, Math.round(frameIndex)));
+      currentFrame = clamped;
+      scrubber.value = String(clamped);
+      stickmanRenderer.renderFrame(clamped);
+      if (!isExport) {
+        updateHud(clamped);
+      }
+    }
+
+    function stopPlayback() {
+      playing = false;
+      lastRafTs = null;
+      fallbackAccumMs = 0;
+      if (hasAudioTrack) {
+        audio.pause();
+      }
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      btnPlay.textContent = 'Play';
+    }
+
+    function tickPlayback(rafTs) {
+      if (!playing) return;
+      const maxFrame = Math.max(0, filmMeta.totalFrames - 1);
+
+      if (hasAudioTrack && audio.isPlaying()) {
+        const audioFrame = audio.getCurrentFrame();
+        if (audioFrame >= maxFrame) {
+          renderInteractiveFrame(maxFrame);
+          stopPlayback();
+          return;
+        }
+        if (audioFrame !== currentFrame) {
+          renderInteractiveFrame(audioFrame);
+        }
+      } else {
+        if (lastRafTs === null) {
+          lastRafTs = rafTs;
+        }
+        const dtMs = Math.max(0, rafTs - lastRafTs);
+        lastRafTs = rafTs;
+        fallbackAccumMs += dtMs;
+        const frameMs = 1000 / (filmMeta.fps || 30);
+        if (fallbackAccumMs >= frameMs) {
+          const stepCount = Math.floor(fallbackAccumMs / frameMs);
+          fallbackAccumMs -= stepCount * frameMs;
+          const nextFrame = currentFrame + stepCount;
+          if (nextFrame >= maxFrame) {
+            renderInteractiveFrame(maxFrame);
+            stopPlayback();
+            return;
+          }
+          renderInteractiveFrame(nextFrame);
+        }
+      }
+
+      rafId = requestAnimationFrame(tickPlayback);
+    }
+
+    function startPlayback() {
+      if (!stickmanRenderer.timeline || filmMeta.totalFrames <= 0) return;
+      if (currentFrame >= filmMeta.totalFrames - 1) {
+        currentFrame = 0;
+      }
+      playing = true;
+      lastRafTs = null;
+      fallbackAccumMs = 0;
+      btnPlay.textContent = 'Pause';
+      if (hasAudioTrack) {
+        audio.playFromFrame(currentFrame);
+      }
+      rafId = requestAnimationFrame(tickPlayback);
+    }
+
+    window.initEngine = async function initEngine(filmUrl = defaultFilm) {
+      await document.fonts.load('800 74px "Poppins"');
+      await document.fonts.ready;
+      const targetUrl = filmUrl || defaultFilm;
+      const info = await stickmanRenderer.loadFilm(targetUrl);
+      const film = stickmanRenderer.film || {};
+      filmMeta = {
+        totalFrames: info.totalFrames,
+        durationSec: info.durationSec,
+        fps: film.fps || 30,
+        width: film.width || 1080,
+        height: film.height || 1920,
+        vo: film.vo || null
+      };
+
+      if (!isExport) {
+        scrubber.max = String(Math.max(0, info.totalFrames - 1));
+        scrubber.value = '0';
+        if (film.vo) {
+          const voCandidates = [];
+          const rawVo = String(film.vo);
+          if (/^(https?:)?\//i.test(rawVo)) {
+            voCandidates.push(rawVo);
+          } else {
+            const rawVoClean = rawVo.replace(/^\.?\//, '');
+            const rootRelVo = `/${rawVoClean}`;
+            let relVoPath = null;
+            let baseDir = '';
+            try {
+              const baseUrl = new URL(targetUrl, window.location.href);
+              baseDir = baseUrl.pathname.slice(0, baseUrl.pathname.lastIndexOf('/') + 1).replace(/^\/+/, '');
+              const relVoUrl = new URL(rawVo, baseUrl);
+              relVoPath = relVoUrl.origin === window.location.origin
+                ? relVoUrl.pathname + relVoUrl.search
+                : relVoUrl.href;
+            } catch {
+              // Ignore malformed relative URL
+            }
+            const alreadyRootedInFilmDir = baseDir.length > 0 && rawVoClean.startsWith(baseDir);
+            if (alreadyRootedInFilmDir) {
+              voCandidates.push(rootRelVo);
+              if (relVoPath && !voCandidates.includes(relVoPath)) voCandidates.push(relVoPath);
+            } else {
+              if (relVoPath) voCandidates.push(relVoPath);
+              if (!voCandidates.includes(rootRelVo)) voCandidates.push(rootRelVo);
+              if (!voCandidates.includes(rawVo)) voCandidates.push(rawVo);
+            }
+          }
+          hasAudioTrack = false;
+          for (const voUrl of voCandidates) {
+            hasAudioTrack = await audio.load(voUrl, filmMeta.fps);
+            if (hasAudioTrack) break;
+          }
+        } else {
+          hasAudioTrack = false;
+        }
+        renderInteractiveFrame(0);
+      }
+      return filmMeta;
+    };
+
+    window.renderFrame = async function renderFrame(frameIndex) {
+      stickmanRenderer.renderFrame(frameIndex);
+      const gl = stickmanRenderer.renderer.getContext();
+      if (gl && typeof gl.finish === 'function') {
+        gl.finish();
+      }
+      return true;
+    };
+
+    window.__stickmanRenderer = stickmanRenderer;
+    window.__audioController = audio;
+
+    if (!isExport) {
+      btnPlay.addEventListener('click', () => {
+        if (playing) stopPlayback();
+        else startPlayback();
+      });
+
+      btnPrev.addEventListener('click', () => {
+        stopPlayback();
+        const target = Math.max(0, currentFrame - 1);
+        if (hasAudioTrack) audio.seekToFrame(target);
+        renderInteractiveFrame(target);
+      });
+
+      btnNext.addEventListener('click', () => {
+        stopPlayback();
+        const target = Math.min(Math.max(0, filmMeta.totalFrames - 1), currentFrame + 1);
+        if (hasAudioTrack) audio.seekToFrame(target);
+        renderInteractiveFrame(target);
+      });
+
+      btnReset.addEventListener('click', () => {
+        stopPlayback();
+        if (hasAudioTrack) audio.seekToFrame(0);
+        renderInteractiveFrame(0);
+      });
+
+      btnHud.addEventListener('click', () => {
+        hud.classList.toggle('hidden');
+      });
+
+      scrubber.addEventListener('input', () => {
+        stopPlayback();
+        const target = Number(scrubber.value) || 0;
+        if (hasAudioTrack) audio.seekToFrame(target);
+        renderInteractiveFrame(target);
+      });
+
+      window.addEventListener('keydown', (ev) => {
+        if (ev.code === 'Space') {
+          ev.preventDefault();
+          if (playing) stopPlayback();
+          else startPlayback();
+        } else if (ev.code === 'ArrowLeft') {
+          ev.preventDefault();
+          stopPlayback();
+          const target = Math.max(0, currentFrame - 1);
+          if (hasAudioTrack) audio.seekToFrame(target);
+          renderInteractiveFrame(target);
+        } else if (ev.code === 'ArrowRight') {
+          ev.preventDefault();
+          stopPlayback();
+          const target = Math.min(Math.max(0, filmMeta.totalFrames - 1), currentFrame + 1);
+          if (hasAudioTrack) audio.seekToFrame(target);
+          renderInteractiveFrame(target);
+        }
+      });
+
+      window.initEngine(defaultFilm).catch((err) => {
+        setStatus(`Preview waiting for film (${defaultFilm}): ${err.message}`);
+      });
+    }
+  </script>
+</body>
+</html>

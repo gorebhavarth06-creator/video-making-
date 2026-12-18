@@ -1,0 +1,21 @@
+@Video1 is a crude grey 3D mock-up. Use it ONLY for the camera path, camera timing and where the man, the cart, the stalls and the passers-by are in frame. Its figures are rough placeholders with stiff, wrong poses and fake hands: do NOT copy their poses, motion or look. Animate every person yourself with natural, weighty, believable body and hand motion.
+@Image1 (0.0s), @Image2 (3.4s), @Image3 (5.5s), @Image4 (7.5s) and @Image5 (9.2s) show exactly how the finished film looks at those moments: match their art style, colours, light, characters and composition, and make every frame in between look like them too. @Image6 is the man's character sheet: keep his face, enormous barrel body, moustache and clothes identical in every frame.
+
+STYLE: a flat 2D animated film in a ligne claire illustration style: flat colour fills, clean black ink outlines, sparse ink hatching, freckles and round rosy blush on pink skin, hard-edged cobalt-blue shadow shapes across salmon sunlit cobblestones, a low glowing golden-hour sun, fine print grain. Vertical 9:16, 24 fps.
+
+CAMERA: the camera physically travels through a real 3D street the whole time, never a flat zoom or a 2D pan over a picture. Perspective and parallax change continuously: near people, lamps, awning poles and oranges slide past fast and close to the lens, the middle distance moves slower, the buildings and sun barely move. Every move is smooth, eased, and continuous, with no cuts.
+
+PASSERS-BY: every shopper is a fully drawn human in the same caricature style (faces, hair, hats, headscarves, baskets, varied clothes), walking with a natural stride. Never silhouettes or featureless shapes.
+
+TIMELINE (one continuous take):
+0.0-2.2s: the camera glides backward at chest height down the middle of the market street ahead of the big porter as he walks toward us with a wooden crate of oranges on his right shoulder; a shopper crosses right in front of the lens around 1.0s and again a second one around 2.0s.
+2.2-3.4s: the camera swings round his left side in a smooth arc, the stalls sliding past behind him, and ends just behind his left shoulder.
+3.4-4.5s: over his shoulder we follow him the last few steps to his wooden fruit cart; shoppers coming toward us.
+4.5-5.5s: the camera rises up and over him to look straight down from above.
+5.5-6.2s: top-down: he swings the crate off his shoulder and sets it on the cart with a bump, the oranges jostle; long shadows of passers-by sweep across the cobbles below; the frame slowly rotates.
+6.2-7.2s: the camera descends and swings round in front of the cart, ending low, just above the heap of oranges, looking up at him.
+7.2-8.0s: low angle: he picks one orange out of the crate with his right hand and lifts it to chest height.
+8.0-8.8s: the camera pushes in toward his face.
+8.8-10.0s: close-up: he stares at the orange deadpan, heavy lids, and gives it one slow small turn in his fingers.
+
+AVOID: any text, letters, signs with writing, subtitles, logos, watermarks; grey mock-up shapes, capsule-shaped or faceless people; plastic 3D CGI look, photorealism; extra fingers, melting hands, objects passing through hands; morphing face; cuts or scene changes.

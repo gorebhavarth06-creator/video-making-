@@ -1,0 +1,980 @@
+[
+  {
+    "w": "If",
+    "t0": 0.03,
+    "t1": 0.196,
+    "emphasis": false
+  },
+  {
+    "w": "you",
+    "t0": 0.218,
+    "t1": 0.408,
+    "emphasis": false
+  },
+  {
+    "w": "swap",
+    "t0": 0.434,
+    "t1": 0.647,
+    "emphasis": false
+  },
+  {
+    "w": "this",
+    "t0": 0.676,
+    "t1": 0.889,
+    "emphasis": false
+  },
+  {
+    "w": "ruby",
+    "t0": 0.918,
+    "t1": 1.131,
+    "emphasis": false
+  },
+  {
+    "w": "for",
+    "t0": 1.16,
+    "t1": 1.35,
+    "emphasis": false
+  },
+  {
+    "w": "the",
+    "t0": 1.376,
+    "t1": 1.565,
+    "emphasis": false
+  },
+  {
+    "w": "exact",
+    "t0": 1.591,
+    "t1": 1.828,
+    "emphasis": false
+  },
+  {
+    "w": "same",
+    "t0": 1.93,
+    "t1": 2.123,
+    "emphasis": false
+  },
+  {
+    "w": "weight",
+    "t0": 2.15,
+    "t1": 2.386,
+    "emphasis": false
+  },
+  {
+    "w": "in",
+    "t0": 2.418,
+    "t1": 2.568,
+    "emphasis": false
+  },
+  {
+    "w": "sand,",
+    "t0": 2.589,
+    "t1": 2.849,
+    "emphasis": true
+  },
+  {
+    "w": "you",
+    "t0": 2.884,
+    "t1": 3.056,
+    "emphasis": false
+  },
+  {
+    "w": "lock",
+    "t0": 3.079,
+    "t1": 3.272,
+    "emphasis": false
+  },
+  {
+    "w": "yourself",
+    "t0": 3.299,
+    "t1": 3.578,
+    "emphasis": false
+  },
+  {
+    "w": "inside.",
+    "t0": 3.616,
+    "t1": 3.919,
+    "emphasis": false
+  },
+  {
+    "w": "Harbor",
+    "t0": 4.03,
+    "t1": 4.404,
+    "emphasis": false
+  },
+  {
+    "w": "Hall",
+    "t0": 4.455,
+    "t1": 4.76,
+    "emphasis": false
+  },
+  {
+    "w": "seals",
+    "t0": 4.802,
+    "t1": 5.142,
+    "emphasis": false
+  },
+  {
+    "w": "every",
+    "t0": 5.188,
+    "t1": 5.528,
+    "emphasis": false
+  },
+  {
+    "w": "steel",
+    "t0": 5.574,
+    "t1": 5.914,
+    "emphasis": false
+  },
+  {
+    "w": "gate",
+    "t0": 6.03,
+    "t1": 6.281,
+    "emphasis": false
+  },
+  {
+    "w": "whenever",
+    "t0": 6.315,
+    "t1": 6.677,
+    "emphasis": false
+  },
+  {
+    "w": "the",
+    "t0": 6.726,
+    "t1": 6.949,
+    "emphasis": false
+  },
+  {
+    "w": "plinth",
+    "t0": 6.979,
+    "t1": 7.285,
+    "emphasis": false
+  },
+  {
+    "w": "senses",
+    "t0": 7.327,
+    "t1": 7.633,
+    "emphasis": false
+  },
+  {
+    "w": "zero",
+    "t0": 7.675,
+    "t1": 7.926,
+    "emphasis": false
+  },
+  {
+    "w": "weight,",
+    "t0": 8.03,
+    "t1": 8.403,
+    "emphasis": false
+  },
+  {
+    "w": "never",
+    "t0": 8.454,
+    "t1": 8.719,
+    "emphasis": false
+  },
+  {
+    "w": "lift",
+    "t0": 8.755,
+    "t1": 8.993,
+    "emphasis": false
+  },
+  {
+    "w": "that",
+    "t0": 9.025,
+    "t1": 9.263,
+    "emphasis": false
+  },
+  {
+    "w": "glass",
+    "t0": 9.296,
+    "t1": 9.56,
+    "emphasis": false
+  },
+  {
+    "w": "hood.",
+    "t0": 9.596,
+    "t1": 9.916,
+    "emphasis": false
+  },
+  {
+    "w": "Pip",
+    "t0": 10.03,
+    "t1": 10.249,
+    "emphasis": false
+  },
+  {
+    "w": "smirks",
+    "t0": 10.279,
+    "t1": 10.581,
+    "emphasis": false
+  },
+  {
+    "w": "into",
+    "t0": 10.622,
+    "t1": 10.869,
+    "emphasis": false
+  },
+  {
+    "w": "his",
+    "t0": 10.902,
+    "t1": 11.121,
+    "emphasis": false
+  },
+  {
+    "w": "headset:",
+    "t0": 11.151,
+    "t1": 11.566,
+    "emphasis": false
+  },
+  {
+    "w": "Same",
+    "t0": 11.622,
+    "t1": 11.869,
+    "emphasis": false
+  },
+  {
+    "w": "mass,",
+    "t0": 11.902,
+    "t1": 12.234,
+    "emphasis": false
+  },
+  {
+    "w": "same",
+    "t0": 12.28,
+    "t1": 12.526,
+    "emphasis": false
+  },
+  {
+    "w": "pressure,",
+    "t0": 12.63,
+    "t1": 13.047,
+    "emphasis": false
+  },
+  {
+    "w": "nothing",
+    "t0": 13.104,
+    "t1": 13.414,
+    "emphasis": false
+  },
+  {
+    "w": "trips",
+    "t0": 13.457,
+    "t1": 13.716,
+    "emphasis": false
+  },
+  {
+    "w": "a",
+    "t0": 13.751,
+    "t1": 13.906,
+    "emphasis": false
+  },
+  {
+    "w": "simple",
+    "t0": 13.927,
+    "t1": 14.212,
+    "emphasis": false
+  },
+  {
+    "w": "spring",
+    "t0": 14.251,
+    "t1": 14.536,
+    "emphasis": false
+  },
+  {
+    "w": "scale.",
+    "t0": 14.574,
+    "t1": 14.914,
+    "emphasis": false
+  },
+  {
+    "w": "He",
+    "t0": 15.03,
+    "t1": 15.216,
+    "emphasis": false
+  },
+  {
+    "w": "slides",
+    "t0": 15.241,
+    "t1": 15.533,
+    "emphasis": false
+  },
+  {
+    "w": "the",
+    "t0": 15.573,
+    "t1": 15.786,
+    "emphasis": false
+  },
+  {
+    "w": "sand",
+    "t0": 15.815,
+    "t1": 16.054,
+    "emphasis": false
+  },
+  {
+    "w": "pouch",
+    "t0": 16.086,
+    "t1": 16.352,
+    "emphasis": false
+  },
+  {
+    "w": "onto",
+    "t0": 16.388,
+    "t1": 16.627,
+    "emphasis": false
+  },
+  {
+    "w": "the",
+    "t0": 16.73,
+    "t1": 16.898,
+    "emphasis": false
+  },
+  {
+    "w": "brass",
+    "t0": 16.921,
+    "t1": 17.13,
+    "emphasis": false
+  },
+  {
+    "w": "plate,",
+    "t0": 17.159,
+    "t1": 17.434,
+    "emphasis": false
+  },
+  {
+    "w": "snatches",
+    "t0": 17.471,
+    "t1": 17.744,
+    "emphasis": false
+  },
+  {
+    "w": "the",
+    "t0": 17.781,
+    "t1": 17.949,
+    "emphasis": false
+  },
+  {
+    "w": "ruby,",
+    "t0": 17.971,
+    "t1": 18.225,
+    "emphasis": false
+  },
+  {
+    "w": "and",
+    "t0": 18.33,
+    "t1": 18.548,
+    "emphasis": false
+  },
+  {
+    "w": "waits",
+    "t0": 18.578,
+    "t1": 18.85,
+    "emphasis": false
+  },
+  {
+    "w": "beside",
+    "t0": 18.887,
+    "t1": 19.187,
+    "emphasis": false
+  },
+  {
+    "w": "the",
+    "t0": 19.228,
+    "t1": 19.446,
+    "emphasis": false
+  },
+  {
+    "w": "vault",
+    "t0": 19.475,
+    "t1": 19.748,
+    "emphasis": false
+  },
+  {
+    "w": "door.",
+    "t0": 19.785,
+    "t1": 20.115,
+    "emphasis": false
+  },
+  {
+    "w": "Heavy",
+    "t0": 20.23,
+    "t1": 20.655,
+    "emphasis": false
+  },
+  {
+    "w": "shutters",
+    "t0": 20.713,
+    "t1": 21.265,
+    "emphasis": false
+  },
+  {
+    "w": "slam",
+    "t0": 21.341,
+    "t1": 21.723,
+    "emphasis": false
+  },
+  {
+    "w": "shut!",
+    "t0": 21.775,
+    "t1": 22.29,
+    "emphasis": false
+  },
+  {
+    "w": "Red",
+    "t0": 22.43,
+    "t1": 22.68,
+    "emphasis": false
+  },
+  {
+    "w": "alarms",
+    "t0": 22.715,
+    "t1": 23.059,
+    "emphasis": false
+  },
+  {
+    "w": "paint",
+    "t0": 23.106,
+    "t1": 23.419,
+    "emphasis": false
+  },
+  {
+    "w": "the",
+    "t0": 23.462,
+    "t1": 23.712,
+    "emphasis": false
+  },
+  {
+    "w": "hall,",
+    "t0": 23.746,
+    "t1": 24.126,
+    "emphasis": false
+  },
+  {
+    "w": "guards",
+    "t0": 24.177,
+    "t1": 24.522,
+    "emphasis": false
+  },
+  {
+    "w": "sprint",
+    "t0": 24.569,
+    "t1": 24.913,
+    "emphasis": false
+  },
+  {
+    "w": "past,",
+    "t0": 25.03,
+    "t1": 25.649,
+    "emphasis": false
+  },
+  {
+    "w": "yet",
+    "t0": 25.734,
+    "t1": 26.142,
+    "emphasis": false
+  },
+  {
+    "w": "the",
+    "t0": 26.198,
+    "t1": 26.607,
+    "emphasis": false
+  },
+  {
+    "w": "monitor",
+    "t0": 26.663,
+    "t1": 27.276,
+    "emphasis": false
+  },
+  {
+    "w": "reads",
+    "t0": 27.43,
+    "t1": 27.996,
+    "emphasis": false
+  },
+  {
+    "w": "zero",
+    "t0": 28.073,
+    "t1": 28.583,
+    "emphasis": false
+  },
+  {
+    "w": "ounces.",
+    "t0": 28.652,
+    "t1": 29.451,
+    "emphasis": false
+  },
+  {
+    "w": "Wait,",
+    "t0": 29.63,
+    "t1": 29.94,
+    "emphasis": false
+  },
+  {
+    "w": "the",
+    "t0": 29.982,
+    "t1": 30.186,
+    "emphasis": false
+  },
+  {
+    "w": "sand",
+    "t0": 30.214,
+    "t1": 30.444,
+    "emphasis": false
+  },
+  {
+    "w": "matches",
+    "t0": 30.476,
+    "t1": 30.782,
+    "emphasis": false
+  },
+  {
+    "w": "the",
+    "t0": 30.824,
+    "t1": 31.029,
+    "emphasis": false
+  },
+  {
+    "w": "ruby's",
+    "t0": 31.056,
+    "t1": 31.312,
+    "emphasis": false
+  },
+  {
+    "w": "weight,",
+    "t0": 31.347,
+    "t1": 31.708,
+    "emphasis": false
+  },
+  {
+    "w": "so",
+    "t0": 31.757,
+    "t1": 31.936,
+    "emphasis": false
+  },
+  {
+    "w": "what",
+    "t0": 32.03,
+    "t1": 32.289,
+    "emphasis": false
+  },
+  {
+    "w": "tripped",
+    "t0": 32.324,
+    "t1": 32.67,
+    "emphasis": false
+  },
+  {
+    "w": "that",
+    "t0": 32.717,
+    "t1": 32.976,
+    "emphasis": false
+  },
+  {
+    "w": "silent",
+    "t0": 33.011,
+    "t1": 33.328,
+    "emphasis": false
+  },
+  {
+    "w": "ceiling",
+    "t0": 33.371,
+    "t1": 33.717,
+    "emphasis": false
+  },
+  {
+    "w": "lock?",
+    "t0": 33.764,
+    "t1": 34.112,
+    "emphasis": false
+  },
+  {
+    "w": "Watch",
+    "t0": 34.23,
+    "t1": 34.462,
+    "emphasis": false
+  },
+  {
+    "w": "closely:",
+    "t0": 34.494,
+    "t1": 34.845,
+    "emphasis": false
+  },
+  {
+    "w": "an",
+    "t0": 34.893,
+    "t1": 35.056,
+    "emphasis": false
+  },
+  {
+    "w": "exploded",
+    "t0": 35.078,
+    "t1": 35.38,
+    "emphasis": false
+  },
+  {
+    "w": "view",
+    "t0": 35.421,
+    "t1": 35.63,
+    "emphasis": false
+  },
+  {
+    "w": "splits",
+    "t0": 35.658,
+    "t1": 35.914,
+    "emphasis": false
+  },
+  {
+    "w": "the",
+    "t0": 35.949,
+    "t1": 36.135,
+    "emphasis": false
+  },
+  {
+    "w": "marble",
+    "t0": 36.23,
+    "t1": 36.513,
+    "emphasis": false
+  },
+  {
+    "w": "base,",
+    "t0": 36.552,
+    "t1": 36.864,
+    "emphasis": false
+  },
+  {
+    "w": "a",
+    "t0": 36.906,
+    "t1": 37.061,
+    "emphasis": false
+  },
+  {
+    "w": "copper",
+    "t0": 37.082,
+    "t1": 37.365,
+    "emphasis": false
+  },
+  {
+    "w": "pipe",
+    "t0": 37.404,
+    "t1": 37.636,
+    "emphasis": false
+  },
+  {
+    "w": "hides",
+    "t0": 37.667,
+    "t1": 37.925,
+    "emphasis": false
+  },
+  {
+    "w": "underneath,",
+    "t0": 38.03,
+    "t1": 38.422,
+    "emphasis": false
+  },
+  {
+    "w": "a",
+    "t0": 38.476,
+    "t1": 38.622,
+    "emphasis": false
+  },
+  {
+    "w": "basement",
+    "t0": 38.642,
+    "t1": 38.959,
+    "emphasis": false
+  },
+  {
+    "w": "boiler",
+    "t0": 39.002,
+    "t1": 39.27,
+    "emphasis": false
+  },
+  {
+    "w": "pushes",
+    "t0": 39.306,
+    "t1": 39.574,
+    "emphasis": false
+  },
+  {
+    "w": "warm",
+    "t0": 39.611,
+    "t1": 39.83,
+    "emphasis": false
+  },
+  {
+    "w": "air",
+    "t0": 39.93,
+    "t1": 40.15,
+    "emphasis": false
+  },
+  {
+    "w": "upward,",
+    "t0": 40.18,
+    "t1": 40.569,
+    "emphasis": false
+  },
+  {
+    "w": "a",
+    "t0": 40.622,
+    "t1": 40.787,
+    "emphasis": false
+  },
+  {
+    "w": "chilled",
+    "t0": 40.809,
+    "t1": 41.14,
+    "emphasis": false
+  },
+  {
+    "w": "mercury",
+    "t0": 41.185,
+    "t1": 41.515,
+    "emphasis": true
+  },
+  {
+    "w": "bulb",
+    "t0": 41.63,
+    "t1": 41.931,
+    "emphasis": false
+  },
+  {
+    "w": "caps",
+    "t0": 41.972,
+    "t1": 42.274,
+    "emphasis": false
+  },
+  {
+    "w": "the",
+    "t0": 42.315,
+    "t1": 42.582,
+    "emphasis": false
+  },
+  {
+    "w": "shaft,",
+    "t0": 42.619,
+    "t1": 43.058,
+    "emphasis": false
+  },
+  {
+    "w": "warm",
+    "t0": 43.118,
+    "t1": 43.419,
+    "emphasis": false
+  },
+  {
+    "w": "sand",
+    "t0": 43.53,
+    "t1": 43.803,
+    "emphasis": false
+  },
+  {
+    "w": "tilts",
+    "t0": 43.841,
+    "t1": 44.145,
+    "emphasis": false
+  },
+  {
+    "w": "the",
+    "t0": 44.186,
+    "t1": 44.429,
+    "emphasis": false
+  },
+  {
+    "w": "liquid",
+    "t0": 44.462,
+    "t1": 44.796,
+    "emphasis": false
+  },
+  {
+    "w": "bead,",
+    "t0": 44.842,
+    "t1": 45.21,
+    "emphasis": false
+  },
+  {
+    "w": "twin",
+    "t0": 45.33,
+    "t1": 45.56,
+    "emphasis": false
+  },
+  {
+    "w": "prongs",
+    "t0": 45.591,
+    "t1": 45.873,
+    "emphasis": false
+  },
+  {
+    "w": "spark,",
+    "t0": 45.911,
+    "t1": 46.246,
+    "emphasis": false
+  },
+  {
+    "w": "blueprints",
+    "t0": 46.292,
+    "t1": 46.624,
+    "emphasis": false
+  },
+  {
+    "w": "trace",
+    "t0": 46.67,
+    "t1": 46.925,
+    "emphasis": false
+  },
+  {
+    "w": "the",
+    "t0": 47.03,
+    "t1": 47.334,
+    "emphasis": false
+  },
+  {
+    "w": "airflow",
+    "t0": 47.375,
+    "t1": 47.83,
+    "emphasis": false
+  },
+  {
+    "w": "loop,",
+    "t0": 47.893,
+    "t1": 48.352,
+    "emphasis": false
+  },
+  {
+    "w": "and",
+    "t0": 48.415,
+    "t1": 48.719,
+    "emphasis": false
+  },
+  {
+    "w": "heavy",
+    "t0": 48.83,
+    "t1": 49.337,
+    "emphasis": false
+  },
+  {
+    "w": "steel",
+    "t0": 49.407,
+    "t1": 49.914,
+    "emphasis": false
+  },
+  {
+    "w": "bolts",
+    "t0": 49.983,
+    "t1": 50.491,
+    "emphasis": false
+  },
+  {
+    "w": "slam",
+    "t0": 50.63,
+    "t1": 51.204,
+    "emphasis": false
+  },
+  {
+    "w": "home.",
+    "t0": 51.282,
+    "t1": 52.055,
+    "emphasis": false
+  },
+  {
+    "w": "Now",
+    "t0": 52.23,
+    "t1": 52.46,
+    "emphasis": false
+  },
+  {
+    "w": "Pip",
+    "t0": 52.491,
+    "t1": 52.721,
+    "emphasis": false
+  },
+  {
+    "w": "rattles",
+    "t0": 52.753,
+    "t1": 53.098,
+    "emphasis": false
+  },
+  {
+    "w": "those",
+    "t0": 53.145,
+    "t1": 53.433,
+    "emphasis": false
+  },
+  {
+    "w": "iron",
+    "t0": 53.472,
+    "t1": 53.731,
+    "emphasis": false
+  },
+  {
+    "w": "bars",
+    "t0": 53.766,
+    "t1": 54.025,
+    "emphasis": false
+  },
+  {
+    "w": "at",
+    "t0": 54.13,
+    "t1": 54.324,
+    "emphasis": false
+  },
+  {
+    "w": "dawn,",
+    "t0": 54.35,
+    "t1": 54.686,
+    "emphasis": false
+  },
+  {
+    "w": "holding",
+    "t0": 54.732,
+    "t1": 55.064,
+    "emphasis": false
+  },
+  {
+    "w": "a",
+    "t0": 55.11,
+    "t1": 55.276,
+    "emphasis": false
+  },
+  {
+    "w": "glowing",
+    "t0": 55.299,
+    "t1": 55.631,
+    "emphasis": false
+  },
+  {
+    "w": "ruby",
+    "t0": 55.677,
+    "t1": 55.926,
+    "emphasis": false
+  },
+  {
+    "w": "locked",
+    "t0": 56.03,
+    "t1": 56.371,
+    "emphasis": false
+  },
+  {
+    "w": "out",
+    "t0": 56.417,
+    "t1": 56.665,
+    "emphasis": false
+  },
+  {
+    "w": "from",
+    "t0": 56.699,
+    "t1": 56.977,
+    "emphasis": false
+  },
+  {
+    "w": "the",
+    "t0": 57.015,
+    "t1": 57.263,
+    "emphasis": false
+  },
+  {
+    "w": "outside.",
+    "t0": 57.367,
+    "t1": 57.833,
+    "emphasis": true
+  }
+]
